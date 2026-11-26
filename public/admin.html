@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Edit site</title>
+<style>
+:root{--ivory:#F6F1E7;--ink:#151412;--gold:#C9A227;--wine:#6E1E28;--line:rgba(21,20,18,.18)}
+*{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:16px 16px 100px}
+main{max-width:720px;margin:0 auto}h1{font:600 1.5rem Georgia,serif}h2{font:600 1.2rem Georgia,serif;margin:30px 0 6px;text-transform:capitalize}
+.card{border:1px solid var(--line);background:#fff;padding:12px;margin:10px 0}label{display:block;font-size:.8rem;font-weight:600;margin:10px 0 4px;color:#54493c;text-transform:capitalize}
+input,textarea,select{width:100%;padding:11px;border:1px solid var(--line);font:inherit;background:#fff}textarea{min-height:100px}
+button{padding:10px 14px;border:1px solid var(--ink);background:transparent;font:inherit;font-weight:600;cursor:pointer}
+.pri{background:var(--gold);border-color:var(--gold)}.del{color:var(--wine);border-color:var(--wine);margin-top:10px}.row{display:flex;gap:10px;align-items:center;margin-top:8px}
+.pv{width:64px;height:64px;object-fit:cover;background:#ddd}.hide{display:none}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:12px 16px;display:flex;gap:14px;align-items:center;justify-content:center}#bar a{color:#fff}
+</style></head><body><main><h1>Edit your site</h1>
+<div id="login"><label>Password</label><input id="pw" type="password" autocomplete="current-password"><div class="row"><button class="pri" id="go">Log in</button></div><p id="msg"></p></div>
+<div id="ed" class="hide"></div></main>
+<div id="bar" class="hide"><button class="pri" id="save">Save changes</button><span id="st"></span><a href="/">View site</a></div>
+<script>
+var C,cfg,$=function(i){return document.getElementById(i)},say=function(t){$('st').textContent=t};
+var IMG=/(^|\.)(image|logo|url|img|moments)(\.|$)/,hum=function(k){return typeof k==='number'?'Item '+(k+1):String(k).replace(/([A-Z])/g,' $1')};
+var blank=function(t){if(Array.isArray(t))return[];if(t&&typeof t==='object'){var o={};for(var k in t)o[k]=k==='id'?'c'+Math.random().toString(36).slice(2,8):blank(t[k]);return o}return typeof t==='boolean'?false:''};
+async function shrink(f){try{if(!/^image\/(jpeg|webp)$/.test(f.type))return f;var b=await createImageBitmap(f,{imageOrientation:'from-image'}),s=Math.min(1,2400/Math.max(b.width,b.height));if(s===1&&f.size<2e6)return f;var c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return await new Promise(function(r){c.toBlob(function(x){r(x||f)},'image/jpeg',0.9)})}catch(e){return f}}
+async function upl(f){try{var fd=new FormData();fd.append('file',await shrink(f));fd.append('upload_preset',cfg.preset);var j=await(await fetch('https://api.cloudinary.com/v1_1/'+cfg.cloud+'/image/upload',{method:'POST',body:fd})).json();if(!j.secure_url)throw 0;return j.secure_url.replace('/upload/','/upload/f_auto,q_auto:best,w_1800/')}catch(e){say('Upload failed. Check the Cloudinary name and preset.');return null}}
+async function load(){var r=await fetch('/api/check');if(!r.ok)return;cfg=await(await fetch('/api/config')).json();C=await(await fetch('/api/content')).json();
+ $('login').classList.add('hide');$('ed').classList.remove('hide');$('bar').classList.remove('hide');draw()}
+$('go').onclick=async function(){var r=await fetch('/api/login',{method:'POST',body:JSON.stringify({password:$('pw').value})});if(r.ok)load();else $('msg').textContent='Wrong password. Try again.'};
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function draw(){var ed=$('ed');ed.innerHTML='';for(var k in C){var s=el('section');s.append(el('h2','',hum(k)));ed.append(s);node(s,C,k,k)}}
+function node(p,o,k,path){var v=o[k];
+ if(Array.isArray(v)){var box=el('div');p.append(box);var re=function(){box.innerHTML='';v.forEach(function(_,i){var c=el('div','card');box.append(c);node(c,v,i,path+'.'+i);
+   var d=el('button','del','Remove');d.onclick=function(){v.splice(i,1);re()};c.append(d)});
+   var a=el('button','','Add another');a.onclick=function(){v.push(blank(v[0]));re()};box.append(a);
+   if(path==='photos'){var m=el('button','pri','Add many photos'),mf=el('input','hide');mf.type='file';mf.accept='image/*';mf.multiple=true;m.style.marginLeft='10px';m.onclick=function(){mf.click()};
+    mf.onchange=async function(){for(var f of mf.files){say('Uploading '+f.name+'…');var u=await upl(f);if(u)v.push({title:'',cat:C.categories[0].id,url:u,home:false})}re();say('Done. Set each photo category, then Save.')};box.append(m,mf)}};re();return}
+ if(v&&typeof v==='object'){for(var x in v)if(x!=='id')node(p,v,x,path+'.'+x);return}
+ if(typeof v==='boolean'){var w=el('div','row'),cb=el('input'),lb=el('label','',hum(k));cb.type='checkbox';cb.style.width='auto';cb.checked=v;cb.onchange=function(){o[k]=cb.checked};lb.style.margin='0';w.append(cb,lb);p.append(w);return}
+ var w=el('div');p.append(w);w.append(el('label','',hum(k)));var inp,pv;
+ if(k==='cat'||k==='category'){inp=el('select');C.categories.forEach(function(c){inp.add(new Option(c.name,c.id))});inp.value=v;if(!inp.value){inp.selectedIndex=0;o[k]=inp.value}}
+ else{inp=el(String(v).indexOf('\n')>=0||String(v).length>70?'textarea':'input');inp.value=v}
+ inp.oninput=function(){o[k]=inp.value;if(pv)pv.src=inp.value};w.append(inp);
+ if(IMG.test(path)){var r=el('div','row');pv=new Image();pv.className='pv';pv.src=v;var f=el('input','hide');f.type='file';f.accept='image/*';var u=el('button','','Upload photo');u.onclick=function(){f.click()};
+  f.onchange=async function(){if(!f.files[0])return;say('Uploading…');var n=await upl(f.files[0]);if(n){o[k]=n;inp.value=n;pv.src=n;say('Photo uploaded. Tap Save changes.')}};r.append(pv,u,f);w.append(r)}}
+$('save').onclick=async function(){say('Saving…');var r=await fetch('/api/content',{method:'PUT',body:JSON.stringify(C)});say(r.ok?'Saved. Your site is updated.':r.status===401?'Session ended. Refresh and log in again.':'Save failed. Try again.');if(r.ok)draw()};
+load();
+</script></body></html>

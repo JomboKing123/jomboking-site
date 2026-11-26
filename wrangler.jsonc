@@ -1,0 +1,10 @@
+{
+  "name": "jomboking-pictures",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "jomboking-db", "database_id": "ca95fe0b-393b-4075-bd18-2a3d3b0efa01" }
+  ],
+  "vars": { "CLOUDINARY_CLOUD": "x7qvx3ft", "CLOUDINARY_PRESET": "jomboking-unsigned" }
+}

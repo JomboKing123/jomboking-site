@@ -9,7 +9,7 @@ button{padding:10px 14px;border:1px solid var(--ink);background:transparent;font
 .pri{background:var(--gold);border-color:var(--gold)}.del{color:var(--wine);border-color:var(--wine);margin-top:10px}.row{display:flex;gap:10px;align-items:center;margin-top:8px}
 .pv{width:64px;height:64px;object-fit:cover;background:#ddd}.hide{display:none}
 #bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:12px 16px;display:flex;gap:14px;align-items:center;justify-content:center}#bar a{color:#fff}
-.tabs{position:sticky;top:0;z-index:5;background:var(--ivory);display:flex;gap:6px;overflow-x:auto;padding:10px 0;border-bottom:1px solid var(--line)}.tabs button{white-space:nowrap}.tabs .on{background:var(--ink);color:#fff}
+.tabs{position:sticky;top:0;z-index:5;background:var(--ivory);padding:6px 0;border-bottom:1px solid var(--line)}.tr{display:flex;gap:6px;overflow-x:auto;padding:4px 0}.tr button{white-space:nowrap}.tr.s button{font-size:.85rem;padding:7px 11px}.tr .on{background:var(--ink);color:#fff}
 </style></head><body><main><h1>Edit your site</h1>
 <div id="login"><label>Password</label><input id="pw" type="password" autocomplete="current-password"><div class="row"><button class="pri" id="go">Log in</button></div><p id="msg"></p></div>
 <div id="ed" class="hide"></div></main>
@@ -24,19 +24,26 @@ async function load(){var r=await fetch('/api/check');if(!r.ok)return;cfg=await(
  $('login').classList.add('hide');$('ed').classList.remove('hide');$('bar').classList.remove('hide');draw()}
 $('go').onclick=async function(){var r=await fetch('/api/login',{method:'POST',body:JSON.stringify({password:$('pw').value})});if(r.ok)load();else $('msg').textContent='Wrong password. Try again.'};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
-var TABS=[['Site',['site','hero','show']],['Photos',['categories','moments','photos']],['Services',['services']],['About',['about']],['Reviews',['testimonials']]],cur=0;
-function draw(){var ed=$('ed'),used={},bar=el('div','tabs');ed.innerHTML='';ed.append(bar);
- TABS.forEach(function(t){t[1].forEach(function(k){used[k]=1})});
- var extra=Object.keys(C).filter(function(k){return!used[k]});
- TABS.forEach(function(t,i){var b=el('button',i===cur?'on':'',t[0]);b.onclick=function(){cur=i;draw();window.scrollTo(0,0)};bar.append(b);
-  if(i!==cur)return;var pn=el('div');ed.append(pn);
-  t[1].concat(i===0?extra:[]).filter(function(k){return k in C}).forEach(function(k){var s=el('section');s.append(el('h2','',hum(k)));pn.append(s);node(s,C,k,k)})})}
-function node(p,o,k,path){var v=o[k];
- if(Array.isArray(v)){var box=el('div');p.append(box);var re=function(){box.innerHTML='';v.forEach(function(_,i){var c=el('div','card');box.append(c);node(c,v,i,path+'.'+i);
+var cur=0,sub=0,NAMES=['Site','Photos','Services','About','Reviews'],KNOWN='site hero show categories moments photos services about testimonials'.split(' ');
+function nm(id){var c=C.categories.filter(function(x){return x.id===id})[0];return c?c.name:''}
+function subs(n){if(n==='Photos'){var l=['Categories','Photo band'].concat(C.categories.map(function(c){return c.name}));if(C.photos.some(function(p){return!nm(p.cat)}))l.push('Unsorted');return l}
+ if(n==='Services')return C.services.map(function(s,i){return nm(s.category)||'Service '+(i+1)});return[]}
+function row(names,at,fn,cls){var r=el('div','tr '+cls);names.forEach(function(t,i){var b=el('button',i===at?'on':'',t);b.onclick=function(){fn(i);draw();window.scrollTo(0,0)};r.append(b)});return r}
+function draw(){var ed=$('ed'),hd=el('div','tabs'),n=NAMES[cur],sl=subs(n),pn=el('div');if(sub>=sl.length)sub=0;ed.innerHTML='';
+ hd.append(row(NAMES,cur,function(i){cur=i;sub=0},''));if(sl.length)hd.append(row(sl,sub,function(i){sub=i},'s'));ed.append(hd,pn);
+ var sec=function(t){var s=el('section');s.append(el('h2','',t));pn.append(s);return s};
+ if(n==='Site')['site','hero','show'].concat(Object.keys(C).filter(function(k){return KNOWN.indexOf(k)<0})).forEach(function(k){if(k in C)node(sec(hum(k)),C,k,k)});
+ else if(n==='Photos'){if(sub===0)node(sec('Categories'),C,'categories','categories');else if(sub===1)node(sec('Photo band'),C,'moments','moments');
+  else{var cs=C.categories[sub-2];node(sec(cs?cs.name:'Unsorted photos'),C,'photos','photos',{flt:function(p){return cs?p.cat===cs.id:!nm(p.cat)},fx:function(p){if(cs)p.cat=cs.id}})}}
+ else if(n==='Services')node(sec(sl[sub]),C.services,sub,'services.'+sub);
+ else if(n==='About')node(sec('About'),C,'about','about');
+ else node(sec('Reviews'),C,'testimonials','testimonials')}
+function node(p,o,k,path,op){var v=o[k];
+ if(Array.isArray(v)){var box=el('div');p.append(box);var re=function(){box.innerHTML='';v.forEach(function(_,i){if(op&&op.flt&&!op.flt(v[i]))return;var c=el('div','card');box.append(c);node(c,v,i,path+'.'+i);
    var d=el('button','del','Remove');d.onclick=function(){v.splice(i,1);re()};c.append(d)});
-   var a=el('button','','Add another');a.onclick=function(){v.push(blank(v[0]));re()};box.append(a);
+   var a=el('button','','Add another');a.onclick=function(){var nb=blank(v.length?v[0]:path==='photos'?{title:'',cat:'',url:'',home:false}:'');if(op&&op.fx)op.fx(nb);v.push(nb);re()};box.append(a);
    if(path==='photos'){var m=el('button','pri','Add many photos'),mf=el('input','hide');mf.type='file';mf.accept='image/*';mf.multiple=true;m.style.marginLeft='10px';m.onclick=function(){mf.click()};
-    mf.onchange=async function(){for(var f of mf.files){say('Uploading '+f.name+'…');var u=await upl(f);if(u)v.push({title:'',cat:C.categories[0].id,url:u,home:false})}re();say('Done. Set each photo category, then Save.')};box.append(m,mf)}};re();return}
+    mf.onchange=async function(){for(var f of mf.files){say('Uploading '+f.name+'…');var u=await upl(f);if(u){var nb={title:'',cat:C.categories[0].id,url:u,home:false};if(op&&op.fx)op.fx(nb);v.push(nb)}}re();say('Done. Set each photo category, then Save.')};box.append(m,mf)}};re();return}
  if(v&&typeof v==='object'){for(var x in v)if(x!=='id')node(p,v,x,path+'.'+x);return}
  if(typeof v==='boolean'){var w=el('div','row'),cb=el('input'),lb=el('label','',hum(k));cb.type='checkbox';cb.style.width='auto';cb.checked=v;cb.onchange=function(){o[k]=cb.checked};lb.style.margin='0';w.append(cb,lb);p.append(w);return}
  var w=el('div');p.append(w);w.append(el('label','',hum(k)));var inp,pv;

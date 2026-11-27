@@ -9,6 +9,7 @@ button{padding:10px 14px;border:1px solid var(--ink);background:transparent;font
 .pri{background:var(--gold);border-color:var(--gold)}.del{color:var(--wine);border-color:var(--wine);margin-top:10px}.row{display:flex;gap:10px;align-items:center;margin-top:8px}
 .pv{width:64px;height:64px;object-fit:cover;background:#ddd}.hide{display:none}
 #bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:12px 16px;display:flex;gap:14px;align-items:center;justify-content:center}#bar a{color:#fff}
+.tabs{position:sticky;top:0;z-index:5;background:var(--ivory);display:flex;gap:6px;overflow-x:auto;padding:10px 0;border-bottom:1px solid var(--line)}.tabs button{white-space:nowrap}.tabs .on{background:var(--ink);color:#fff}
 </style></head><body><main><h1>Edit your site</h1>
 <div id="login"><label>Password</label><input id="pw" type="password" autocomplete="current-password"><div class="row"><button class="pri" id="go">Log in</button></div><p id="msg"></p></div>
 <div id="ed" class="hide"></div></main>
@@ -23,7 +24,13 @@ async function load(){var r=await fetch('/api/check');if(!r.ok)return;cfg=await(
  $('login').classList.add('hide');$('ed').classList.remove('hide');$('bar').classList.remove('hide');draw()}
 $('go').onclick=async function(){var r=await fetch('/api/login',{method:'POST',body:JSON.stringify({password:$('pw').value})});if(r.ok)load();else $('msg').textContent='Wrong password. Try again.'};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
-function draw(){var ed=$('ed');ed.innerHTML='';for(var k in C){var s=el('section');s.append(el('h2','',hum(k)));ed.append(s);node(s,C,k,k)}}
+var TABS=[['Site',['site','hero','show']],['Photos',['categories','moments','photos']],['Services',['services']],['About',['about']],['Reviews',['testimonials']]],cur=0;
+function draw(){var ed=$('ed'),used={},bar=el('div','tabs');ed.innerHTML='';ed.append(bar);
+ TABS.forEach(function(t){t[1].forEach(function(k){used[k]=1})});
+ var extra=Object.keys(C).filter(function(k){return!used[k]});
+ TABS.forEach(function(t,i){var b=el('button',i===cur?'on':'',t[0]);b.onclick=function(){cur=i;draw();window.scrollTo(0,0)};bar.append(b);
+  if(i!==cur)return;var pn=el('div');ed.append(pn);
+  t[1].concat(i===0?extra:[]).filter(function(k){return k in C}).forEach(function(k){var s=el('section');s.append(el('h2','',hum(k)));pn.append(s);node(s,C,k,k)})})}
 function node(p,o,k,path){var v=o[k];
  if(Array.isArray(v)){var box=el('div');p.append(box);var re=function(){box.innerHTML='';v.forEach(function(_,i){var c=el('div','card');box.append(c);node(c,v,i,path+'.'+i);
    var d=el('button','del','Remove');d.onclick=function(){v.splice(i,1);re()};c.append(d)});

@@ -12,13 +12,15 @@ export default {
   "facebook": "https://www.facebook.com/share/1DQBYiU6Sr/",
   "bankName": "UBA",
   "accountNumber": "1026130739",
-  "accountName": "JOMBOKING PICTURES"
+  "accountName": "JOMBOKING PICTURES",
+  "email": ""
  },
  "show": {
   "highlights": true,
   "moments": true,
   "steps": true,
-  "reviews": false
+  "reviews": false,
+  "prices": false
  },
  "categories": [
   {
@@ -40,7 +42,8 @@ export default {
  ],
  "hero": {
   "title": "Your Day, Held Exactly As It Felt.",
-  "image": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1800&q=80"
+  "image": "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1800&q=80",
+  "subtitle": "Weddings, portraits, family and maternity sessions, photographed with care in Aba and beyond."
  },
  "photos": [
   {
@@ -106,7 +109,7 @@ export default {
  "services": [
   {
    "category": "wedding",
-   "summary": "Full-day coverage for weddings and all kinds of events.",
+   "summary": "Coverage for weddings and all kinds of events, from preparation to reception, delivered as a finished collection of edited photos.",
    "img": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=80",
    "packages": [
     {
@@ -219,7 +222,7 @@ export default {
   },
   {
    "category": "portrait",
-   "summary": "Studio sessions priced by number of outfits.",
+   "summary": "Studio portrait sessions with your choice of outfits, edited and delivered ready to share.",
    "img": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80",
    "packages": [
     {
@@ -251,7 +254,7 @@ export default {
   },
   {
    "category": "family",
-   "summary": "Family studio sessions priced by group size.",
+   "summary": "Relaxed studio sessions for families of every size, with edited photos you will keep for years.",
    "img": "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=400&q=80",
    "packages": [
     {
@@ -283,7 +286,7 @@ export default {
   },
   {
    "category": "maternity",
-   "summary": "Maternity studio sessions, same rates as portraits.",
+   "summary": "Studio sessions celebrating your pregnancy, with outfit changes and edited photos.",
    "img": "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=400&q=80",
    "packages": [
     {

@@ -46,3 +46,6 @@ footer{background:var(--ink);color:#bdbab3;padding:70px 0 30px}footer .brand{col
 .lb img{max-width:96vw;max-height:82vh;object-fit:contain}.lb button{position:absolute;background:none;border:0;color:#fff;font-size:2.2rem;cursor:pointer;padding:14px;line-height:1}
 .lb .x{top:6px;right:8px}.lb .pv{left:2px;top:50%;transform:translateY(-50%)}.lb .nx{right:2px;top:50%;transform:translateY(-50%)}
 .lb .cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:rgba(255,255,255,.75);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+
+.mas{column-count:2;column-gap:12px}@media(min-width:760px){.mas{column-count:3;column-gap:16px}}
+.mas .ph{break-inside:avoid;margin-bottom:16px;cursor:zoom-in}.mas .ph img{aspect-ratio:auto;height:auto}

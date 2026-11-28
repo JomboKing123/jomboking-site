@@ -49,3 +49,7 @@ footer{background:var(--ink);color:#bdbab3;padding:70px 0 30px}footer .brand{col
 
 .mas{column-count:2;column-gap:12px}@media(min-width:760px){.mas{column-count:3;column-gap:16px}}
 .mas .ph{break-inside:avoid;margin-bottom:16px;cursor:zoom-in}.mas .ph img{aspect-ratio:auto;height:auto}
+
+.fbar{position:sticky;top:68px;z-index:40;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0;display:flex;gap:10px;overflow-x:auto;scrollbar-width:none}.fbar::-webkit-scrollbar{display:none}
+.fb{flex:0 0 auto;border:1px solid var(--line);background:none;padding:9px 16px;font:500 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+.fb.on{background:var(--ink);color:#fff;border-color:var(--ink)}

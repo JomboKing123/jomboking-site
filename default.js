@@ -113,112 +113,108 @@ export default {
    "img": "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=80",
    "packages": [
     {
-     "name": "Soft Couples Only",
-     "price": "₦450,000",
-     "note": "Coverage by 1 photographer and assistant",
+     "name": "Basic Photography Only",
+     "price": "₦750,000",
+     "note": "1-day wedding, 1 photographer and 1 light assistant",
      "items": [
-      "Over 250 high-resolution images",
-      "20 retouched pictures (soft copies)",
-      "Pixieset online gallery",
-      "Flash drive with your full event portraits and moments"
+      "2 premium canvas photoframes, 16 by 24",
+      "1 standard photobook, 40 pages",
+      "250+ high-resolution soft copy images",
+      "Online gallery for easy sharing",
+      "All deliverables on a flash drive"
      ],
      "popular": false
     },
     {
-     "name": "Basic Photography",
-     "price": "₦700,000",
-     "note": "Coverage by 1 photographer and assistant",
+     "name": "Standard Photography & Videography, Budget",
+     "price": "₦900,000",
+     "note": "1-day event, 1 photographer and light assistant, 1 videographer",
      "items": [
-      "Over 250 high-resolution images",
-      "20 retouched pictures (soft copies)",
-      "12 by 24 synthetic photobook (calendar and jotter sized)",
-      "2 acrylic frames (16 by 20)",
-      "Pixieset online gallery",
-      "Flash drive with your full event portraits and moments"
+      "30 retouched portraits (soft copies)",
+      "Full event images",
+      "Online gallery and flash drive",
+      "12 by 24 synthetic photobook, 50 pages",
+      "Extras: a calendar and a mini pocket book",
+      "4 acrylic frames, 16 by 24",
+      "Videography, 3-minute short clip",
+      "Flash drive with the full event video and pictures"
      ],
      "popular": false
     },
     {
-     "name": "Standard Photography",
-     "price": "₦1,000,000",
-     "note": "Coverage by 2 photographers and 2 light assistants",
-     "items": [
-      "Over 500 high-resolution images",
-      "20 retouched pictures (soft copies)",
-      "12 by 24 synthetic photobook (calendar and jotter sized)",
-      "2 acrylic frames (24 by 30)",
-      "Pixieset online gallery",
-      "Flash drive with your full event portraits and moments"
-     ],
-     "popular": false
-    },
-    {
-     "name": "Standard Photography + Videography",
+     "name": "Standard Photography & Videography, Same-Day Wedding",
      "price": "₦1,200,000",
-     "note": "Coverage by 1 photographer and a light assistant",
+     "note": "Traditional and white wedding on the same day, 1 photographer and light assistant, 1 videographer and light assistant",
      "items": [
-      "Content video/Reels",
-      "1 videography (2-minute trailer and full video on flash drive)",
-      "Over 500 high-resolution images",
-      "20 retouched pictures (soft copies)",
-      "12 by 24 synthetic photobook (calendar and jotter sized)",
-      "2 acrylic frames (16 by 20)",
-      "Pixieset online gallery",
-      "Flash drive with your full event portraits and moments"
+      "30 retouched portraits (soft copies)",
+      "Full event images",
+      "Online gallery and flash drive",
+      "12 by 24 synthetic photobook, 50 pages",
+      "Extras: a calendar and a mini pocket book",
+      "4 acrylic frames, 16 by 24",
+      "Videography, 3-minute short clip",
+      "Flash drive with the full event video and pictures"
      ],
      "popular": false
     },
     {
-     "name": "Premium Photography",
-     "price": "₦1,500,000",
-     "note": "Coverage by 2 photographers and 2 light assistants",
+     "name": "2-Day Basic Photography & Videography",
+     "price": "₦1,700,000",
+     "note": "2-day event, photographer and light assistant, videographer and light assistant",
      "items": [
-      "Content video/Reels",
-      "Over 500 high-resolution images",
-      "30 retouched pictures (soft copies)",
-      "12 by 24 synthetic photobook (calendar and jotter sized)",
-      "2 acrylic frames (24 by 36)",
-      "Pixieset online gallery",
-      "Flash drive with your full event portraits and moments"
+      "40 retouched portraits (soft copies)",
+      "Full event images",
+      "Online gallery",
+      "12 by 15 synthetic photobook, 50 pages",
+      "Extras: a calendar and a mini pocket book",
+      "4 acrylic frames",
+      "Videography, 3-minute short clip",
+      "Flash drive with the full event video and pictures",
+      "Drone service"
      ],
      "popular": false
     },
     {
-     "name": "Deluxe Photography + Videography",
-     "price": "₦1,500,000",
-     "note": "Coverage by 2 photographers and a light assistant",
-     "items": [
-      "Content video/Reels",
-      "2 videography (2-minute trailer and full video on flash drive)",
-      "Drone service",
-      "Over 500 high-resolution images",
-      "20 retouched pictures (soft copies)",
-      "12 by 24 synthetic photobook (calendar and jotter sized)",
-      "2 acrylic frames (16 by 20)",
-      "Pixieset online gallery",
-      "Flash drive with your full event portraits and moments"
-     ],
-     "popular": false
-    },
-    {
-     "name": "Luxury Photography",
+     "name": "Premium Photography & Videography",
      "price": "₦1,900,000",
-     "note": "Coverage by 2 photographers and 2 light assistants",
+     "note": "1-day traditional and white wedding, 2 photographers and light assistant, 2 videographers",
      "items": [
-      "Content video/Reels",
+      "40 retouched portraits (soft copies)",
+      "Full event images",
+      "Online gallery and flash drive",
+      "12 by 24 synthetic photobook, 50 pages",
+      "Extras: a calendar and a mini pocket book",
+      "4 acrylic frames, 20 by 24",
+      "Videography, 3-minute short clip",
+      "Flash drive with the full event video and pictures",
+      "Drone service",
+      "Digital camera content and reels (3 different exposures)"
+     ],
+     "popular": false
+    },
+    {
+     "name": "Luxury Photography & Videography",
+     "price": "₦2,700,000",
+     "note": "1-day event, 2 photographers and light assistant, 2 videographers",
+     "items": [
+      "30 retouched portraits (soft copies)",
+      "Full event images",
+      "Online gallery and flash drive",
+      "12 by 24 synthetic photobook, 50 pages",
+      "Extras: a calendar and a mini pocket book",
+      "3 acrylic frames, 20 by 24",
+      "Videography, 3-minute short clip",
+      "Flash drive with the full event video and pictures",
+      "Drone service",
+      "Digital camera content and reels (3 different exposures)",
       "360 video booth",
-      "2 custom throw pillows",
-      "Over 500 high-resolution images",
-      "30 retouched pictures (soft copies)",
-      "12 by 24 synthetic photobook (calendar and jotter sized)",
-      "3 acrylic frames (24 by 36)",
-      "Pixieset online gallery",
-      "Flash drive with your full event portraits and moments"
+      "3 custom pillows"
      ],
      "popular": false
     }
    ],
-   "terms": "A date is reserved only after the booking fee is received and acknowledged.\nThe full balance is due at least 7 days before the event, unless agreed otherwise in writing.\nRescheduling must be requested in writing and depends on availability. 60 days or more before the event: one free reschedule. 30–59 days: a rescheduling fee may apply. Under 30 days: additional charges may apply.\nThe new date should fall within 12 months of the original date.\nCancellation charge (share of total contract value): 90+ days notice 20%, 60–89 days 30%, 30–59 days 50%, 8–29 days 75%, 0–7 days 90%.\nApproved refunds are processed within 14 business days, with a breakdown of deductions.\nIf an unforeseen event stops the event, both sides first try to agree a new date.\nChanges to venue, duration or deliverables must be communicated in advance and may need a revised quote. Overtime and extra locations cost extra."
+   "terms": "Images will be ready on or before 2 weeks after the event.\nFull delivery of all prints is made no later than 8 weeks after the event.\nDestination events (outside Abia State): logistics and accommodation for the team are provided by the client.\nA 50% deposit of the total contract sum is required for booking. Commitment fees are not refundable.\nThe remaining 50% is paid in full before the event date.\nFull payment is also accepted as the first payment.\nRescheduling, cancellation and refund terms are in the full agreement.",
+   "addons": "Acrylic frame, 12 by 15 | ₦25,000\nAcrylic frame, 16 by 24 | ₦40,000\nAcrylic frame, 20 by 24 | ₦50,000\nAcrylic frame, 24 by 36 | ₦75,000\nBridal shower | ₦100,000\nIntroduction | ₦200,000\nDrone | ₦100,000\nExtra photobook | ₦200,000"
   },
   {
    "category": "portrait",
@@ -253,7 +249,8 @@ export default {
      "popular": false
     }
    ],
-   "terms": "Your booking is confirmed once payment is received.\nPlease tell us in advance if you need to reschedule.\nMessage us on WhatsApp to confirm your date and package."
+   "terms": "Your booking is confirmed once payment is received.\nPlease tell us in advance if you need to reschedule.\nMessage us on WhatsApp to confirm your date and package.",
+   "addons": ""
   },
   {
    "category": "family",
@@ -288,7 +285,8 @@ export default {
      "popular": false
     }
    ],
-   "terms": "Your booking is confirmed once payment is received.\nPlease tell us in advance if you need to reschedule.\nMessage us on WhatsApp to confirm your date and package."
+   "terms": "Your booking is confirmed once payment is received.\nPlease tell us in advance if you need to reschedule.\nMessage us on WhatsApp to confirm your date and package.",
+   "addons": ""
   },
   {
    "category": "maternity",
@@ -323,7 +321,8 @@ export default {
      "popular": false
     }
    ],
-   "terms": "Your booking is confirmed once payment is received.\nPlease tell us in advance if you need to reschedule.\nMessage us on WhatsApp to confirm your date and package."
+   "terms": "Your booking is confirmed once payment is received.\nPlease tell us in advance if you need to reschedule.\nMessage us on WhatsApp to confirm your date and package.",
+   "addons": ""
   }
  ],
  "about": {
@@ -408,5 +407,10 @@ export default {
     "text": "Both parties acknowledge that they have read, understood and voluntarily accepted the terms of this Agreement. The Client confirms that the rescheduling, cancellation and refund conditions have been brought to their attention before completing the booking."
    }
   ]
+ },
+ "contact": {
+  "label": "Contact",
+  "heading": "TELL US ABOUT YOUR WEDDINGS AND PORTRAIT SESSIONS ..",
+  "intro": "Share a few details let's start a conversation"
  }
 };

@@ -8,6 +8,7 @@ export default{async fetch(req,env){
   if(p==='/api/content'&&m==='GET'){let c=D;
     try{const r=await env.DB.prepare('SELECT v FROM kv WHERE k=?').bind('content').first();if(r){const s=JSON.parse(r.v);c={...D,...s};for(const k in D)if(D[k]&&typeof D[k]==='object'&&!Array.isArray(D[k]))c[k]={...D[k],...s[k]}}}catch(e){}
     return J(c,200,{'cache-control':'no-store'})}
+  if(p==='/api/defaults')return J(D);
   if(p==='/api/config')return J({cloud:env.CLOUDINARY_CLOUD,preset:env.CLOUDINARY_PRESET});
   if(p==='/api/login'&&m==='POST'){const b=await req.json().catch(()=>({}));
     if(!env.ADMIN_PASSWORD||b.password!==env.ADMIN_PASSWORD)return J({error:'Wrong password'},401);

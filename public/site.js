@@ -10,12 +10,12 @@ var lines=function(t){return String(t||'').split('\n').filter(Boolean)};
 var num=function(i){return('0'+(i+1)).slice(-2)};
 var fig=function(p){return '<figure class="ph" data-cat="'+E(p.cat)+'"><img loading="lazy" decoding="async" src="'+E(p.url)+'" alt="'+E((nm(p.cat)+' '+(p.title||'')).trim())+'"><figcaption>'+E(p.title||nm(p.cat))+'</figcaption></figure>'};
 fetch('/api/content').then(function(r){return r.json()}).then(function(c){C=c;paint()});
-function drawP(i){var v=C.services[i],s=C.site,pr=(C.show||{}).prices!==false,wa='https://wa.me/'+s.whatsapp,tm=lines(v.terms);
+function drawP(i){var v=C.services[i],s=C.site,pr=(C.show||{}).prices!==false,wa='https://wa.me/'+s.whatsapp,tm=lines(v.terms),ad=lines(v.addons);
  T('tabs',M(C.services,function(x,j){return '<button class="tab'+(j===i?' on':'')+'" data-i="'+j+'">'+E(nm(x.category))+' <span>('+x.packages.length+')</span></button>'}));
  T('cards','<div class="chd"><h2>'+E(nm(v.category))+'</h2><span class="cnt">'+v.packages.length+' PACKAGES</span></div><p class="mut2">'+E(v.summary)+'</p><div class="cg">'+M(v.packages,function(k){
   var msg='Hi '+s.name+'! I would like to book the '+k.name+' package ('+nm(v.category)+'). Could you share availability and next steps? Thank you!';
   return '<div class="rc'+(k.popular?' pop':'')+'">'+(k.popular?'<span class="badge">★ MOST POPULAR</span>':'')+'<h3>'+E(k.name)+'</h3>'+(pr?'<div class="pr">'+E(k.price)+'</div>':'')+(k.note?'<p class="nt">'+E(k.note)+'</p>':'')+'<ul>'+(k.duration?'<li>'+E(k.duration)+'</li>':'')+M(k.items,function(x){return '<li>'+E(x)+'</li>'})+'</ul><a class="bk" href="'+wa+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">'+(pr?'Book via WhatsApp':'Enquire via WhatsApp')+'</a></div>'})+'</div>'
-  +(tm.length?'<details class="bt"><summary>Booking terms</summary><ul>'+M(tm,function(x){return '<li>'+E(x)+'</li>'})+'</ul>'+(v.category==='wedding'?'<p><a href="/terms">Read the full agreement →</a></p>':'')+'</details>':''))}
+  +(tm.length?'<details class="bt"><summary>Booking terms</summary><ul>'+M(tm,function(x){return '<li>'+E(x)+'</li>'})+'</ul>'+(v.category==='wedding'?'<p><a href="/terms">Read the full agreement →</a></p>':'')+'</details>':'')+(pr&&ad.length?'<details class="bt"><summary>Add-on menu</summary>'+M(ad,function(x){var q=x.split(' | ');return '<div class="ar"><span>'+E(q[0])+'</span><b>'+E(q[1]||'')+'</b></div>'})+'</details>':''))}
 function paint(){
  var s=C.site,h=C.hero,a=C.about,sh=C.show||{},ph=C.photos,hp=ph.filter(function(p){return p.home}),wa='https://wa.me/'+s.whatsapp,path=location.pathname.replace(/\/$/,'');
  var br=s.logo?'<img src="'+E(s.logo)+'" alt="'+E(s.name)+'">':E(s.name);
@@ -35,7 +35,8 @@ function paint(){
  if($('tabs')){var w=location.hash.slice(1),k=0;C.services.forEach(function(v,i){if(v.category===w)k=i});drawP(k)}
  if($('agr')){var g=C.agreement||{};T('agr','<p class="lead">'+E(g.intro)+'</p>'+M(g.sections,function(x){var out='',tb=[],fl=function(){if(tb.length){out+='<table>'+tb.map(function(r,i){var t=i?'td':'th';return '<tr>'+r.map(function(c){return '<'+t+'>'+E(c)+'</'+t+'>'}).join('')+'</tr>'}).join('')+'</table>';tb=[]}};
   lines(x.text).forEach(function(l){if(l.indexOf(' | ')>0){tb.push(l.split(' | '));return}fl();out+=(l.charAt(0)==='•'?'<p class="bl">':'<p>')+E(l)+'</p>'});fl();return '<h3>'+E(x.heading)+'</h3>'+out}))}
- if($('aN')){$('aN').textContent=a.stat;$('aL').textContent=a.statLabel;$('aP1').textContent=a.p1;$('aP2').textContent=a.p2;T('steps',M(a.steps,function(x,i){return '<div><b>'+num(i)+'</b><span>'+E(x)+'</span></div>'}))}
+ if($('aN')){$('aN').textContent=a.stat;$('aL').textContent=a.statLabel;$('aP1').textContent=a.p1;$('aP2').textContent=a.p2;T('steps',M(a.steps,function(x,i){return '<a target="_blank" rel="noopener" href="'+wa+'?text='+encodeURIComponent('Hi '+s.name+'! I would like to get started with my booking. ('+x+')')+'"><b>'+num(i)+'</b><span>'+E(x)+'</span><i>Message us →</i></a>'}))}
+ if($('cH')){var ct=C.contact||{};$('cL').textContent=ct.label||'';$('cH').textContent=ct.heading||'';$('cT').textContent=ct.intro||''}
  if($('cinfo')){var ln=function(k,v){return '<div class="cl"><span class="lab">'+k+'</span>'+v+'</div>'};
   T('cinfo',M(els,function(x){return ln(x[0],'<a href="'+E(x[1])+'" target="_blank" rel="noopener">'+E(x[2])+' →</a>')})+ln('Address','<span>'+E(s.address)+'</span>')+ln('Hours','<span>'+E(s.hours)+'</span>')+(s.bankName?ln('To book','<span>'+E(s.bankName+' · '+s.accountNumber+' · '+s.accountName)+'</span>'):''));
   T('type',M(C.categories.concat([{name:'Other'}]),function(c){return '<option>'+E(c.name)+'</option>'}))}

@@ -31,6 +31,7 @@ function subs(n){if(n==='Photos'){var l=['Categories','Photo band'].concat(C.cat
 function row(names,at,fn,cls){var r=el('div','tr '+cls);names.forEach(function(t,i){var b=el('button',i===at?'on':'',t);b.onclick=function(){fn(i);draw();window.scrollTo(0,0)};r.append(b)});return r}
 function draw(){var ed=$('ed'),hd=el('div','tabs'),n=NAMES[cur],sl=subs(n),pn=el('div');if(sub>=sl.length)sub=0;ed.innerHTML='';
  hd.append(row(NAMES,cur,function(i){cur=i;sub=0},''));if(sl.length)hd.append(row(sl,sub,function(i){sub=i},'s'));ed.append(hd,pn);
+ if(n==='Pricing'||n==='Terms'){var rb=el('button','','Reset this section to the latest defaults');rb.onclick=async function(){if(!confirm('This replaces this section with the latest defaults, then you tap Save. Continue?'))return;var df=await(await fetch('/api/defaults')).json();C[n==='Pricing'?'services':'agreement']=df[n==='Pricing'?'services':'agreement'];draw()};pn.append(rb)}
  var sec=function(t){var s=el('section');s.append(el('h2','',t));pn.append(s);return s};
  if(n==='Site')['site','hero','show'].concat(Object.keys(C).filter(function(k){return KNOWN.indexOf(k)<0})).forEach(function(k){if(k in C)node(sec(hum(k)),C,k,k)});
  else if(n==='Photos'){if(sub===0)node(sec('Categories'),C,'categories','categories');else if(sub===1)node(sec('Photo band'),C,'moments','moments');

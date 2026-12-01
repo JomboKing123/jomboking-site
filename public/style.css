@@ -57,3 +57,7 @@ footer{background:#141414;color:var(--mut);padding:70px 0 30px;border-top:1px so
 .lb img{max-width:96vw;max-height:82vh;object-fit:contain}.lb button{position:absolute;background:none;border:0;color:#fff;font-size:2.2rem;cursor:pointer;padding:14px;line-height:1}
 .lb .x{top:6px;right:8px}.lb .pv{left:2px;top:50%;transform:translateY(-50%)}.lb .nx{right:2px;top:50%;transform:translateY(-50%)}
 .lb .cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:rgba(255,255,255,.75);font-size:.9rem}
+
+.steps a{display:block;border-top:1px solid var(--line);padding-top:18px}.steps a:hover{border-color:var(--gold)}.steps i{display:block;margin-top:10px;font-style:normal;color:var(--gold);font-size:.9rem}
+.pgh h1.sm{font-size:clamp(1.8rem,5vw,3rem);max-width:22ch}
+.ar{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #eee}.ar b{font-weight:600}.bt .ar:first-of-type{margin-top:12px}

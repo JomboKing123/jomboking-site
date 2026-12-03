@@ -6,7 +6,7 @@ const authed=async(req,env)=>!!env.ADMIN_PASSWORD&&(req.headers.get('cookie')||'
 export default{async fetch(req,env){
   const p=new URL(req.url).pathname,m=req.method;
   if(p==='/api/content'&&m==='GET'){let c=D;
-    try{const r=await env.DB.prepare('SELECT v FROM kv WHERE k=?').bind('content').first();if(r){const s=JSON.parse(r.v);c={...D,...s};for(const k in D)if(D[k]&&typeof D[k]==='object'&&!Array.isArray(D[k]))c[k]={...D[k],...s[k]}}}catch(e){}
+    try{const r=await env.DB.prepare('SELECT v FROM kv WHERE k=?').bind('content').first();if(r){const s=JSON.parse(r.v);c={...D,...s};for(const k in D)if(D[k]&&typeof D[k]==='object'&&!Array.isArray(D[k]))c[k]={...D[k],...s[k]};for(const dc of D.categories)if(!(c.categories||[]).some(x=>x.id===dc.id))c.categories=[...(c.categories||[]),dc]}}catch(e){}
     return J(c,200,{'cache-control':'no-store'})}
   if(p==='/api/defaults')return J(D);
   if(p==='/api/config')return J({cloud:env.CLOUDINARY_CLOUD,preset:env.CLOUDINARY_PRESET});

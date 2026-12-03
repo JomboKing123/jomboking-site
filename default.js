@@ -13,14 +13,16 @@ export default {
   "bankName": "UBA",
   "accountNumber": "1026130739",
   "accountName": "JOMBOKING PICTURES",
-  "email": ""
+  "email": "",
+  "callNumber": ""
  },
  "show": {
   "highlights": true,
   "moments": true,
   "steps": true,
   "reviews": false,
-  "prices": true
+  "prices": true,
+  "campaign": true
  },
  "categories": [
   {
@@ -38,6 +40,10 @@ export default {
   {
    "id": "maternity",
    "name": "Maternity"
+  },
+  {
+   "id": "men",
+   "name": "Classic Men"
   }
  ],
  "hero": {
@@ -213,7 +219,7 @@ export default {
      "popular": false
     }
    ],
-   "terms": "Images will be ready on or before 2 weeks after the event.\nFull delivery of all prints is made no later than 8 weeks after the event.\nDestination events (outside Abia State): logistics and accommodation for the team are provided by the client.\nA 50% deposit of the total contract sum is required for booking. Commitment fees are not refundable.\nThe remaining 50% is paid in full before the event date.\nFull payment is also accepted as the first payment.\nRescheduling, cancellation and refund terms are in the full agreement.",
+   "terms": "Images will be ready on or before 2 weeks after the event.\nFull delivery of all prints is made no later than 8 weeks after the event.\nDestination events (outside Abia State): logistics and accommodation for the team are provided by the client.\nA 50% deposit of the total contract sum is required for booking. Commitment fees are not refundable.\nThe remaining 50% is paid in full before the event date.\nFull payment is also accepted as the first payment.\nRescheduling, cancellation, refund, copyright and image-use terms are in the full agreement.",
    "addons": "Acrylic frame, 12 by 15 | ₦25,000\nAcrylic frame, 16 by 24 | ₦40,000\nAcrylic frame, 20 by 24 | ₦50,000\nAcrylic frame, 24 by 36 | ₦75,000\nBridal shower | ₦100,000\nIntroduction | ₦200,000\nDrone | ₦100,000\nExtra photobook | ₦200,000"
   },
   {
@@ -249,7 +255,7 @@ export default {
      "popular": false
     }
    ],
-   "terms": "Your booking is confirmed once payment is received.\nPlease tell us in advance if you need to reschedule.\nMessage us on WhatsApp to confirm your date and package.",
+   "terms": "Your booking is confirmed once payment is received.\nPlease tell us in advance if you need to reschedule.\nMessage us on WhatsApp to confirm your date and package.\nThe studio keeps the copyright in all photographs. Clients receive a personal-use licence, and the studio may use session photos for portfolio and promotion unless privacy is agreed in writing beforehand.",
    "addons": ""
   },
   {
@@ -285,7 +291,7 @@ export default {
      "popular": false
     }
    ],
-   "terms": "Your booking is confirmed once payment is received.\nPlease tell us in advance if you need to reschedule.\nMessage us on WhatsApp to confirm your date and package.",
+   "terms": "Your booking is confirmed once payment is received.\nPlease tell us in advance if you need to reschedule.\nMessage us on WhatsApp to confirm your date and package.\nThe studio keeps the copyright in all photographs. Clients receive a personal-use licence, and the studio may use session photos for portfolio and promotion unless privacy is agreed in writing beforehand.",
    "addons": ""
   },
   {
@@ -321,7 +327,7 @@ export default {
      "popular": false
     }
    ],
-   "terms": "Your booking is confirmed once payment is received.\nPlease tell us in advance if you need to reschedule.\nMessage us on WhatsApp to confirm your date and package.",
+   "terms": "Your booking is confirmed once payment is received.\nPlease tell us in advance if you need to reschedule.\nMessage us on WhatsApp to confirm your date and package.\nThe studio keeps the copyright in all photographs. Clients receive a personal-use licence, and the studio may use session photos for portfolio and promotion unless privacy is agreed in writing beforehand.",
    "addons": ""
   }
  ],
@@ -403,7 +409,11 @@ export default {
     "text": "10.1 Both parties shall endeavour to resolve disagreements arising from this Agreement through good-faith communication and negotiation.\n10.2 Where an amicable resolution cannot be achieved, either party may pursue the remedies available under the applicable laws of the Federal Republic of Nigeria.\n10.3 This Agreement shall be governed by the laws of the Federal Republic of Nigeria, including applicable consumer protection legislation."
    },
    {
-    "heading": "11. Acceptance and acknowledgement",
+    "heading": "11. Copyright, licence and use of images",
+    "text": "11.1 The Service Provider retains full copyright and all intellectual property rights in every photograph created during the session or event.\n11.2 The Client is granted a non-exclusive, non-transferable licence to use the delivered images for personal purposes unless otherwise agreed in writing.\n11.3 The Service Provider reserves the right to use any photographs from the session or event for portfolio display, social media, website galleries, exhibitions, competitions, advertising, promotional materials and other business-related purposes.\n11.4 If the Client wishes to keep the photographs completely private, the Client must notify the Service Provider before the session or event and obtain written confirmation from the Service Provider. Any confidentiality agreement or exclusive privacy arrangement may be subject to an additional fee."
+   },
+   {
+    "heading": "12. Acceptance and acknowledgement",
     "text": "Both parties acknowledge that they have read, understood and voluntarily accepted the terms of this Agreement. The Client confirms that the rescheduling, cancellation and refund conditions have been brought to their attention before completing the booking."
    }
   ]
@@ -412,5 +422,122 @@ export default {
   "label": "Contact",
   "heading": "TELL US ABOUT YOUR WEDDINGS AND PORTRAIT SESSIONS ..",
   "intro": "Share a few details let's start a conversation"
+ },
+ "campaign": {
+  "barText": "Now receiving bookings: The Art of Family",
+  "bannerTitle": "The Art of Family",
+  "bannerText": "A bespoke family portrait collection. Now receiving bookings.",
+  "image": "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80"
+ },
+ "family": {
+  "image": "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80",
+  "title": "THE ART OF FAMILY",
+  "badge": "Now receiving bookings",
+  "tagline": "A Jomboking Pictures bespoke portrait collection.",
+  "welcome": "Families grow. Generations change. Children become parents. But a photograph gives yesterday a permanent place in tomorrow.\nThis collection is not only about photographing families. It is about preserving family history through art.\nSome moments deserve more than a place in your phone gallery. They deserve to be kept beautifully.\nWelcome to the Jomboking Pictures curated family portrait experience, designed around your family's personality, connection and legacy.",
+  "quote": "Eternal life is divine but immortality is photographed.",
+  "quoteSub": "And that, perhaps, is the forte of the photographer.",
+  "quoteBody": "Life is a movie, and we are its characters. As we say in Nigeria, “Arthur no dey die for film!”\nWe may not have the power to stop time, but we can preserve the moments that make it meaningful. Perhaps, that is our closest interpretation of immortality.",
+  "photos": [
+   {
+    "url": "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=80",
+    "caption": ""
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?auto=format&fit=crop&w=1000&q=80",
+    "caption": ""
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=80",
+    "caption": ""
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80",
+    "caption": ""
+   },
+   {
+    "url": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1000&q=80",
+    "caption": ""
+   }
+  ],
+  "collections": [
+   {
+    "name": "Intimate Family Collection",
+    "price": "₦150,000",
+    "note": "Family of 3, not more than 2 outfits",
+    "items": [
+     "6 professionally retouched portraits",
+     "One 20 by 24 acrylic frame"
+    ],
+    "popular": false
+   },
+   {
+    "name": "Signature Family Collection",
+    "price": "₦350,000",
+    "note": "4 to 5 family members, 2 outfits",
+    "items": [
+     "10 professionally retouched portraits",
+     "Additional JPEGs (unedited)",
+     "1 acrylic frame, 24 by 36",
+     "1 photo album"
+    ],
+    "popular": false
+   },
+   {
+    "name": "Heirloom Family Collection",
+    "price": "₦550,000",
+    "note": "6 to 10 family members, 2 to 3 outfits",
+    "items": [
+     "10 retouched portraits, plus free unedited copies",
+     "30 by 40 acrylic frames",
+     "Bespoke family album",
+     "Content reel"
+    ],
+    "popular": false
+   }
+  ],
+  "legacyTitle": "The Family Legacy Project",
+  "legacySub": "A yearly family portrait tradition",
+  "legacyIntro": "One family. One portrait tradition. A lifetime of memories. We have carefully curated a family portrait experience that helps become part of the family history. Every detail is considered, from the preparations to the final bespoke family album and custom framed artwork and physical family keepsakes.",
+  "legacyHow": "You book a family portrait session with us every year. Each year, your family returns for a new portrait. Hence, your photographs, growth and memories are preserved chronologically. Over time, we help you build a beautiful visual archive of your family history.",
+  "privileges": "You secure annual booking privileges.\nFree wardrobe consultation and styling.\nPriority scheduling as a returning family.\nSpecial pricing and added benefits for repeat bookings.\nA growing family portrait collection and a milestone family album after five years.",
+  "closing": "Let your family's story live beyond the moment.",
+  "music": ""
+ },
+ "classic": {
+  "image": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1000&q=80",
+  "title": "CLASSIC MEN",
+  "tagline": "Presence, in portrait.",
+  "intro": "A man's portrait isn't about posing. It's about presence: the suit that sits right, the look that says everything, the stillness before the shutter. Classic Men is a portrait experience for the man who wants to be photographed the way he wants to be remembered.",
+  "packages": [
+   {
+    "name": "1 Outfit",
+    "price": "₦45,000",
+    "note": "Classic Men studio session, 1 outfit",
+    "items": [
+     "3 edited copies"
+    ],
+    "popular": false
+   },
+   {
+    "name": "2 Outfits",
+    "price": "₦90,000",
+    "note": "Classic Men studio session, 2 outfits",
+    "items": [
+     "6 edited copies"
+    ],
+    "popular": false
+   },
+   {
+    "name": "3 Outfits",
+    "price": "₦135,000",
+    "note": "Classic Men studio session, 3 outfits",
+    "items": [
+     "9 edited copies"
+    ],
+    "popular": false
+   }
+  ],
+  "closing": "Book your session."
  }
 };

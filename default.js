@@ -14,7 +14,8 @@ export default {
   "accountNumber": "1026130739",
   "accountName": "JOMBOKING PICTURES",
   "email": "",
-  "callNumber": ""
+  "callNumber": "",
+  "favicon": ""
  },
  "show": {
   "highlights": true,
@@ -501,6 +502,8 @@ export default {
   "legacyIntro": "One family. One portrait tradition. A lifetime of memories. We have carefully curated a family portrait experience that helps become part of the family history. Every detail is considered, from the preparations to the final bespoke family album and custom framed artwork and physical family keepsakes.",
   "legacyHow": "You book a family portrait session with us every year. Each year, your family returns for a new portrait. Hence, your photographs, growth and memories are preserved chronologically. Over time, we help you build a beautiful visual archive of your family history.",
   "privileges": "You secure annual booking privileges.\nFree wardrobe consultation and styling.\nPriority scheduling as a returning family.\nSpecial pricing and added benefits for repeat bookings.\nA growing family portrait collection and a milestone family album after five years.",
+  "postersTitle": "Our family campaign",
+  "posters": [],
   "closing": "Let your family's story live beyond the moment.",
   "music": ""
  },

@@ -16,7 +16,8 @@ button{padding:10px 14px;border:1px solid var(--ink);background:transparent;font
 <div id="bar" class="hide"><button class="pri" id="save">Save changes</button><span id="st"></span><a href="/">View site</a></div>
 <script>
 var C,cfg,$=function(i){return document.getElementById(i)},say=function(t){$('st').textContent=t};
-var IMG=/(^|\.)(image|logo|favicon|url|img|moments)(\.|$)/,hum=function(k){return typeof k==='number'?'Item '+(k+1):String(k).replace(/([A-Z])/g,' $1')};
+var HIDE=['about.image','family.quote','family.quoteSub','family.quoteBody','family.legacyTitle','family.legacySub','family.legacyIntro','family.legacyHow','family.privileges','family.postersTitle'];
+var IMG=/(^|\.)(image|quoteImage|logo|favicon|url|img|moments)(\.|$)/,hum=function(k){return typeof k==='number'?'Item '+(k+1):String(k).replace(/([A-Z])/g,' $1')};
 var blank=function(t){if(Array.isArray(t))return[];if(t&&typeof t==='object'){var o={};for(var k in t)o[k]=k==='id'?'c'+Math.random().toString(36).slice(2,8):blank(t[k]);return o}return typeof t==='boolean'?false:''};
 async function shrink(f){try{if(!/^image\/(jpeg|webp)$/.test(f.type))return f;var b=await createImageBitmap(f,{imageOrientation:'from-image'}),s=Math.min(1,2400/Math.max(b.width,b.height));if(s===1&&f.size<2e6)return f;var c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return await new Promise(function(r){c.toBlob(function(x){r(x||f)},'image/jpeg',0.9)})}catch(e){return f}}
 async function upl(f){try{var fd=new FormData();fd.append('file',await shrink(f));fd.append('upload_preset',cfg.preset);var j=await(await fetch('https://api.cloudinary.com/v1_1/'+cfg.cloud+'/image/upload',{method:'POST',body:fd})).json();if(!j.secure_url)throw 0;return j.secure_url.replace('/upload/','/upload/f_auto,q_auto:best,w_1800/')}catch(e){say('Upload failed. Check the Cloudinary name and preset.');return null}}
@@ -48,7 +49,7 @@ function node(p,o,k,path,op){var v=o[k];
    var a=el('button','','Add another');a.onclick=function(){var nb=blank(v.length?v[0]:path==='photos'?{title:'',cat:'',url:'',home:false}:'');if(op&&op.fx)op.fx(nb);v.push(nb);re()};box.append(a);
    if(path==='photos'||path==='family.photos'||path==='family.posters'){var m=el('button','pri','Add many photos'),mf=el('input','hide');mf.type='file';mf.accept='image/*';mf.multiple=true;m.style.marginLeft='10px';m.onclick=function(){mf.click()};
     mf.onchange=async function(){for(var f of mf.files){say('Uploading '+f.name+'…');var u=await upl(f);if(u){var nb=path==='photos'?{title:'',cat:C.categories[0].id,url:u,home:false}:{url:u,caption:''};if(op&&op.fx)op.fx(nb);v.push(nb)}}re();say('Done. Set each photo category, then Save.')};box.append(m,mf)}};re();return}
- if(v&&typeof v==='object'){for(var x in v)if(x!=='id'&&!(path==='about'&&x==='image'))node(p,v,x,path+'.'+x);return}
+ if(v&&typeof v==='object'){for(var x in v)if(x!=='id'&&HIDE.indexOf(path+'.'+x)<0)node(p,v,x,path+'.'+x);return}
  if(typeof v==='boolean'){var w=el('div','row'),cb=el('input'),lb=el('label','',hum(k));cb.type='checkbox';cb.style.width='auto';cb.checked=v;cb.onchange=function(){o[k]=cb.checked};lb.style.margin='0';w.append(cb,lb);p.append(w);return}
  var w=el('div');p.append(w);w.append(el('label','',hum(k)));var inp,pv;
  if(k==='cat'||k==='category'){inp=el('select');C.categories.forEach(function(c){inp.add(new Option(c.name,c.id))});inp.value=v;if(!inp.value){inp.selectedIndex=0;o[k]=inp.value}}

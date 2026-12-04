@@ -58,15 +58,16 @@ function pages2(s,wa,sh,ph){
  var card=function(k,ctx){return '<div class="fc">'+(k.popular?'<span class="badge">★ MOST POPULAR</span>':'')+'<h3>'+E(k.name)+'</h3>'+(pr?'<div class="pr">'+E(k.price)+'</div>':'')+(k.note?'<p class="nt">'+E(k.note)+'</p>':'')+'<ul>'+M(k.items,function(x){return '<li>'+E(x)+'</li>'})+'</ul><a class="btn g" href="'+wm('I would like to book the '+k.name+' ('+ctx+').')+'" target="_blank" rel="noopener">'+(pr?'Book via WhatsApp':'Enquire via WhatsApp')+'</a></div>'};
  if($('fTitle')){$('fHero').style.setProperty('--hero-img','url("'+S(fm.image)+'")');$('fBadge').textContent=fm.badge||'';$('fTitle').textContent=fm.title;$('fTag').textContent=fm.tagline;$('fBook').href=wm('I would like to book a family session (The Art of Family).');
   T('fWelcome',M(lines(fm.welcome),function(x){return '<p>'+E(x)+'</p>'}));
-  T('fQuote','<div class="wrap"><p class="q1">'+E(fm.quote)+'</p><p class="q2">'+E(fm.quoteSub)+'</p>'+M(lines(fm.quoteBody),function(x){return '<p class="q3">'+E(x)+'</p>'})+'</div>');
+  var qi=fm.quoteImage;T('fQuote',qi?'<img src="'+E(qi)+'" alt="The Art of Family">':'');var eq=$('sec-quote');if(eq&&!qi)eq.style.display='none';
   var cf=$('cf');T('cf',M(fm.photos,function(p){return '<figure class="ph"><img loading="lazy" src="'+E(p.url)+'" alt="Family portrait"><figcaption>'+E(p.caption)+'</figcaption></figure>'}));
   var cc=0;cf.addEventListener('load',function(){cfScale();if(!cc&&cf.children[0]){cc=1;var f=cf.children[0];cf.scrollLeft=f.offsetLeft+f.offsetWidth/2-cf.clientWidth/2;cfScale()}},true);cf.addEventListener('scroll',function(){requestAnimationFrame(cfScale);if(cf.scrollLeft>20){var w=$('swh');if(w)w.remove()}},{passive:true});cfScale();
   T('fCols',M(fm.collections,function(k){return card(k,'The Art of Family')}));
-  T('fLegacy','<div class="lg"><span class="lab">'+E(fm.legacySub)+'</span><h2>'+E(fm.legacyTitle)+'</h2><p>'+E(fm.legacyIntro)+'</p></div><div class="lg"><h3>How it works</h3><p>'+E(fm.legacyHow)+'</p><h3>Special privileges</h3><ul>'+M(lines(fm.privileges),function(x){return '<li>'+E(x)+'</li>'})+'</ul><a class="btn g" href="'+wm('I would like to join The Family Legacy Project.')+'" target="_blank" rel="noopener">Join the Legacy Project</a></div>');
+
   T('fClose','<span class="lab">The Art of Family</span><h2>'+E(fm.closing)+'</h2><a class="btn g" href="'+wm('I would like to book a family session (The Art of Family).')+'" target="_blank" rel="noopener">Book your family session</a>'+(s.instagram?'<p class="mut" style="margin-top:22px">Instagram <a href="'+E(sl(s.instagram,'https://instagram.com/'))+'" target="_blank" rel="noopener" style="color:var(--gold)">'+E(hdl(s.instagram))+'</a></p>':''));
-  var ps=fm.posters||[],e2=$('sec-posters');if(e2&&!ps.length)e2.style.display='none';
+  var ps=fm.posters||[];
   T('fPosters','<div class="pstrip">'+M(ps,function(p){return '<figure class="ph"><img loading="lazy" src="'+E(p.url)+'" alt="Campaign poster"><figcaption>'+E(p.caption)+'</figcaption></figure>'})+(ps.length?'<span class="tapH" aria-hidden="true">👆</span>':'')+'</div>');
-  if($('pTitle'))$('pTitle').textContent=fm.postersTitle||'Our family campaign';
+  if($('pTitle'))$('pTitle').textContent=fm.joinTitle||'Join the Legacy Project';var pt=$('pTap');if(pt&&!ps.length)pt.style.display='none';
+  T('fJoin','<a class="btn g" href="'+wm('I would like to join The Family Legacy Project.')+'" target="_blank" rel="noopener">'+E(fm.joinButton||'Join the Legacy Project')+'</a>');
   var th=document.querySelector('.tapH');if(th)setTimeout(function(){th.remove()},9000);
   if(fm.music){var mb=document.createElement('button'),au=null;mb.className='mus';mb.setAttribute('aria-label','Play music');mb.textContent='♪';document.body.appendChild(mb);
    mb.onclick=function(){if(!au){au=new Audio(fm.music);au.loop=true}if(au.paused){au.play().then(function(){mb.classList.add('on');mb.textContent='❚❚'}).catch(function(){})}else{au.pause();mb.classList.remove('on');mb.textContent='♪'}}}}
@@ -100,5 +101,6 @@ var bf=$('bookForm');if(bf)bf.addEventListener('submit',function(e){e.preventDef
  window.open('https://wa.me/'+C.site.whatsapp+'?text='+encodeURIComponent(m),'_blank')});
 
 var lyy=0,setHH=function(){var h=$('hd');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};
-window.addEventListener('scroll',function(){var y=window.scrollY,b=document.querySelector('.cbar');if(b){if(y<10||y<lyy-3)b.classList.remove('hide');else if(y>lyy+3&&y>80)b.classList.add('hide')}lyy=y;setHH()},{passive:true});
+var acc=0;
+window.addEventListener('scroll',function(){var y=Math.max(0,window.scrollY),dy=y-lyy,b=document.querySelector('.cbar');lyy=y;if(b){if(y<10){b.classList.remove('hide');acc=0}else{if((dy>0)!==(acc>0))acc=0;acc+=dy;if(acc<-14)b.classList.remove('hide');else if(acc>14&&y>80)b.classList.add('hide')}}setHH()},{passive:true});
 document.addEventListener('transitionend',setHH);window.addEventListener('resize',setHH);setTimeout(setHH,400);

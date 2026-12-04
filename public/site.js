@@ -24,6 +24,7 @@ function paint(){
  var lkD=A('/gallery','Gallery')+'<div class="dd"><a href="#" class="ddt'+(path==='/art-of-family'||path==='/classic-men'?' on':'')+'">Collections ▾</a><div class="ddm">'+colls+'</div></div>'+A('/about','About')+A('/pricing','Pricing')+A('/contact','Contact');
  var lkM=A('/gallery','Gallery')+colls+A('/about','About')+A('/pricing','Pricing')+A('/contact','Contact');
  var els=[['Instagram',s.instagram&&sl(s.instagram,'https://instagram.com/'),s.instagram&&hdl(s.instagram)],['TikTok',s.tiktok&&sl(s.tiktok,'https://www.tiktok.com/@'),s.tiktok&&hdl(s.tiktok)],['Facebook',s.facebook,'Facebook page'],['WhatsApp',wa,s.phoneDisplay],['Call',s.callNumber&&'tel:'+String(s.callNumber).replace(/\s/g,''),s.callNumber],['Email',s.email&&'mailto:'+s.email,s.email]].filter(function(x){return x[1]});
+ if(s.favicon)[].forEach.call(document.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon]'),function(l){l.href=s.favicon});
  document.title=(path?path.charAt(1).toUpperCase()+path.slice(2)+' · ':'')+s.name;
  T('hd','<div class="nav"><a class="brand" href="/">'+br+'</a><nav class="links">'+lkD+'</nav><button class="burger" aria-label="Menu"><i></i><i></i><i></i></button></div><div class="menu">'+lkM+'</div>');
  T('ft','<div class="wrap"><div class="fg"><div><div class="brand">'+br+'</div><p>'+E(s.tagline)+'</p></div><div><h4>Quick links</h4><p><a href="/gallery">Gallery</a></p><p><a href="/about">About</a></p><p><a href="/pricing">Pricing</a></p><p><a href="/art-of-family">The Art of Family</a></p><p><a href="/classic-men">Classic Men</a></p><p><a href="/contact">Contact</a></p><p><a href="/terms">Terms &amp; Agreement</a></p></div><div><h4>Contact</h4>'+M(els,function(x){return '<p><a href="'+E(x[1])+'" target="_blank" rel="noopener">'+E(x[2])+'</a></p>'})+'<p>'+E(s.address)+'</p><p>'+E(s.hours)+'</p></div></div><p class="cp">© '+new Date().getFullYear()+' '+E(s.name)+'. All rights reserved.</p></div><button class="top" aria-label="Back to top">↑</button>');
@@ -50,7 +51,7 @@ function pages2(s,wa,sh,ph){
  var cp=C.campaign||{},fm=C.family||{},cm=C.classic||{},on=sh.campaign!==false,pr=sh.prices!==false,dis=0;
  var wm=function(t){return wa+'?text='+encodeURIComponent('Hi '+s.name+'! '+t+' Could you share availability and next steps? Thank you!')};
  try{dis=sessionStorage.getItem('cb')}catch(e){}
- if(on&&cp.barText&&!dis){var bar=document.createElement('div');bar.className='cbar';bar.innerHTML='<a href="/art-of-family">📢 '+E(cp.barText)+' →</a><button aria-label="Close">✕</button>';var h0=$('hd');h0.parentNode.insertBefore(bar,h0)}
+ if(on&&cp.barText&&!dis){var bar=document.createElement('div');bar.className='cbar';bar.innerHTML='<a href="/art-of-family">📢 '+E(cp.barText)+' →</a><button aria-label="Close">✕</button>';var h0=$('hd');h0.insertBefore(bar,h0.firstChild)}
  var e0=$('sec-camp');if(e0&&!on)e0.style.display='none';
  T('campB','<a class="camp" href="/art-of-family"><img loading="lazy" src="'+E(cp.image)+'" alt=""><div><span class="badge pulse">'+E(fm.badge||'')+'</span><h2>'+E(cp.bannerTitle)+'</h2><p>'+E(cp.bannerText)+'</p><span class="btn g">Explore the collection</span></div></a>');
  T('collS','<div class="cg2"><a class="cc" href="/art-of-family"><img loading="lazy" src="'+E(fm.image)+'" alt=""><div><span class="lab">Collection</span><h3>'+E(fm.title)+'</h3><p>'+E(fm.tagline)+'</p></div></a><a class="cc" href="/classic-men"><img loading="lazy" src="'+E(cm.image)+'" alt=""><div><span class="lab">Collection</span><h3>'+E(cm.title)+'</h3><p>'+E(cm.tagline)+'</p></div></a></div>');
@@ -59,10 +60,14 @@ function pages2(s,wa,sh,ph){
   T('fWelcome',M(lines(fm.welcome),function(x){return '<p>'+E(x)+'</p>'}));
   T('fQuote','<div class="wrap"><p class="q1">'+E(fm.quote)+'</p><p class="q2">'+E(fm.quoteSub)+'</p>'+M(lines(fm.quoteBody),function(x){return '<p class="q3">'+E(x)+'</p>'})+'</div>');
   var cf=$('cf');T('cf',M(fm.photos,function(p){return '<figure class="ph"><img loading="lazy" src="'+E(p.url)+'" alt="Family portrait"><figcaption>'+E(p.caption)+'</figcaption></figure>'}));
-  var cc=0;cf.addEventListener('load',function(){cfScale();if(!cc&&cf.children[0]){cc=1;var f=cf.children[0];cf.scrollLeft=f.offsetLeft+f.offsetWidth/2-cf.clientWidth/2;cfScale()}},true);cf.addEventListener('scroll',function(){requestAnimationFrame(cfScale)},{passive:true});cfScale();
+  var cc=0;cf.addEventListener('load',function(){cfScale();if(!cc&&cf.children[0]){cc=1;var f=cf.children[0];cf.scrollLeft=f.offsetLeft+f.offsetWidth/2-cf.clientWidth/2;cfScale()}},true);cf.addEventListener('scroll',function(){requestAnimationFrame(cfScale);if(cf.scrollLeft>20){var w=$('swh');if(w)w.remove()}},{passive:true});cfScale();
   T('fCols',M(fm.collections,function(k){return card(k,'The Art of Family')}));
   T('fLegacy','<div class="lg"><span class="lab">'+E(fm.legacySub)+'</span><h2>'+E(fm.legacyTitle)+'</h2><p>'+E(fm.legacyIntro)+'</p></div><div class="lg"><h3>How it works</h3><p>'+E(fm.legacyHow)+'</p><h3>Special privileges</h3><ul>'+M(lines(fm.privileges),function(x){return '<li>'+E(x)+'</li>'})+'</ul><a class="btn g" href="'+wm('I would like to join The Family Legacy Project.')+'" target="_blank" rel="noopener">Join the Legacy Project</a></div>');
   T('fClose','<span class="lab">The Art of Family</span><h2>'+E(fm.closing)+'</h2><a class="btn g" href="'+wm('I would like to book a family session (The Art of Family).')+'" target="_blank" rel="noopener">Book your family session</a>'+(s.instagram?'<p class="mut" style="margin-top:22px">Instagram <a href="'+E(sl(s.instagram,'https://instagram.com/'))+'" target="_blank" rel="noopener" style="color:var(--gold)">'+E(hdl(s.instagram))+'</a></p>':''));
+  var ps=fm.posters||[],e2=$('sec-posters');if(e2&&!ps.length)e2.style.display='none';
+  T('fPosters','<div class="pstrip">'+M(ps,function(p){return '<figure class="ph"><img loading="lazy" src="'+E(p.url)+'" alt="Campaign poster"><figcaption>'+E(p.caption)+'</figcaption></figure>'})+(ps.length?'<span class="tapH" aria-hidden="true">👆</span>':'')+'</div>');
+  if($('pTitle'))$('pTitle').textContent=fm.postersTitle||'Our family campaign';
+  var th=document.querySelector('.tapH');if(th)setTimeout(function(){th.remove()},9000);
   if(fm.music){var mb=document.createElement('button'),au=null;mb.className='mus';mb.setAttribute('aria-label','Play music');mb.textContent='♪';document.body.appendChild(mb);
    mb.onclick=function(){if(!au){au=new Audio(fm.music);au.loop=true}if(au.paused){au.play().then(function(){mb.classList.add('on');mb.textContent='❚❚'}).catch(function(){})}else{au.pause();mb.classList.remove('on');mb.textContent='♪'}}}}
  if($('mTitle')){$('cHero').style.setProperty('--hero-img','url("'+S(cm.image)+'")');$('mTitle').textContent=cm.title;$('mTag').textContent=cm.tagline;$('mIntro').textContent=cm.intro;
@@ -85,6 +90,7 @@ document.addEventListener('click',function(e){var t=e.target,f=t.closest('.ph'),
  if(t.closest('.top'))window.scrollTo({top:0,behavior:'smooth'});
  var ar=t.closest('.arr');if(ar){var cr=ar.parentNode.querySelector('.cf');cr.scrollBy({left:(ar.classList.contains('l')?-1:1)*cr.clientWidth*.6,behavior:'smooth'})}
  var dt=t.closest('.ddt');if(dt){e.preventDefault();dt.parentNode.classList.toggle('open')}else{[].forEach.call(document.querySelectorAll('.dd.open'),function(x){x.classList.remove('open')})}
+ if(t.closest('.pstrip')){var th2=document.querySelector('.tapH');if(th2)th2.remove()}
  var cx=t.closest('.cbar button');if(cx){cx.parentNode.remove();try{sessionStorage.setItem('cb','1')}catch(er){}}
  if(tb){drawP(+tb.dataset.i);history.replaceState(null,'','#'+C.services[+tb.dataset.i].category)}
  if(fb){[].forEach.call(document.querySelectorAll('.fb'),function(x){x.classList.remove('on')});fb.classList.add('on');[].forEach.call(document.querySelectorAll('#gal .ph'),function(i){i.style.display=(fb.dataset.cat==='all'||i.dataset.cat===fb.dataset.cat)?'':'none'})}
@@ -92,3 +98,7 @@ document.addEventListener('click',function(e){var t=e.target,f=t.closest('.ph'),
 var bf=$('bookForm');if(bf)bf.addEventListener('submit',function(e){e.preventDefault();var g=function(i){return $(i).value.trim()},
  m='Hello '+C.site.name+'! I would like to book a '+g('type')+' session.\nName: '+g('name')+'\nPhone: '+g('phone')+(g('date')?'\nDate: '+g('date'):'')+(g('loc')?'\nLocation: '+g('loc'):'')+(g('msg')?'\nMessage: '+g('msg'):'');
  window.open('https://wa.me/'+C.site.whatsapp+'?text='+encodeURIComponent(m),'_blank')});
+
+var lyy=0,setHH=function(){var h=$('hd');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')};
+window.addEventListener('scroll',function(){var y=window.scrollY,b=document.querySelector('.cbar');if(b){if(y<10||y<lyy-3)b.classList.remove('hide');else if(y>lyy+3&&y>80)b.classList.add('hide')}lyy=y;setHH()},{passive:true});
+document.addEventListener('transitionend',setHH);window.addEventListener('resize',setHH);setTimeout(setHH,400);

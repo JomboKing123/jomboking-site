@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Edit site</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Edit site</title><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
 :root{--ivory:#F6F1E7;--ink:#151412;--gold:#C9A227;--wine:#6E1E28;--line:rgba(21,20,18,.18)}
 *{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:16px 16px 100px}
@@ -16,7 +16,7 @@ button{padding:10px 14px;border:1px solid var(--ink);background:transparent;font
 <div id="bar" class="hide"><button class="pri" id="save">Save changes</button><span id="st"></span><a href="/">View site</a></div>
 <script>
 var C,cfg,$=function(i){return document.getElementById(i)},say=function(t){$('st').textContent=t};
-var IMG=/(^|\.)(image|logo|url|img|moments)(\.|$)/,hum=function(k){return typeof k==='number'?'Item '+(k+1):String(k).replace(/([A-Z])/g,' $1')};
+var IMG=/(^|\.)(image|logo|favicon|url|img|moments)(\.|$)/,hum=function(k){return typeof k==='number'?'Item '+(k+1):String(k).replace(/([A-Z])/g,' $1')};
 var blank=function(t){if(Array.isArray(t))return[];if(t&&typeof t==='object'){var o={};for(var k in t)o[k]=k==='id'?'c'+Math.random().toString(36).slice(2,8):blank(t[k]);return o}return typeof t==='boolean'?false:''};
 async function shrink(f){try{if(!/^image\/(jpeg|webp)$/.test(f.type))return f;var b=await createImageBitmap(f,{imageOrientation:'from-image'}),s=Math.min(1,2400/Math.max(b.width,b.height));if(s===1&&f.size<2e6)return f;var c=document.createElement('canvas');c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return await new Promise(function(r){c.toBlob(function(x){r(x||f)},'image/jpeg',0.9)})}catch(e){return f}}
 async function upl(f){try{var fd=new FormData();fd.append('file',await shrink(f));fd.append('upload_preset',cfg.preset);var j=await(await fetch('https://api.cloudinary.com/v1_1/'+cfg.cloud+'/image/upload',{method:'POST',body:fd})).json();if(!j.secure_url)throw 0;return j.secure_url.replace('/upload/','/upload/f_auto,q_auto:best,w_1800/')}catch(e){say('Upload failed. Check the Cloudinary name and preset.');return null}}
@@ -46,7 +46,7 @@ function node(p,o,k,path,op){var v=o[k];
  if(Array.isArray(v)){var box=el('div');p.append(box);var re=function(){box.innerHTML='';v.forEach(function(_,i){if(op&&op.flt&&!op.flt(v[i]))return;var c=el('div','card');box.append(c);node(c,v,i,path+'.'+i);
    var d=el('button','del','Remove');d.onclick=function(){v.splice(i,1);re()};c.append(d)});
    var a=el('button','','Add another');a.onclick=function(){var nb=blank(v.length?v[0]:path==='photos'?{title:'',cat:'',url:'',home:false}:'');if(op&&op.fx)op.fx(nb);v.push(nb);re()};box.append(a);
-   if(path==='photos'||path==='family.photos'){var m=el('button','pri','Add many photos'),mf=el('input','hide');mf.type='file';mf.accept='image/*';mf.multiple=true;m.style.marginLeft='10px';m.onclick=function(){mf.click()};
+   if(path==='photos'||path==='family.photos'||path==='family.posters'){var m=el('button','pri','Add many photos'),mf=el('input','hide');mf.type='file';mf.accept='image/*';mf.multiple=true;m.style.marginLeft='10px';m.onclick=function(){mf.click()};
     mf.onchange=async function(){for(var f of mf.files){say('Uploading '+f.name+'…');var u=await upl(f);if(u){var nb=path==='photos'?{title:'',cat:C.categories[0].id,url:u,home:false}:{url:u,caption:''};if(op&&op.fx)op.fx(nb);v.push(nb)}}re();say('Done. Set each photo category, then Save.')};box.append(m,mf)}};re();return}
  if(v&&typeof v==='object'){for(var x in v)if(x!=='id'&&!(path==='about'&&x==='image'))node(p,v,x,path+'.'+x);return}
  if(typeof v==='boolean'){var w=el('div','row'),cb=el('input'),lb=el('label','',hum(k));cb.type='checkbox';cb.style.width='auto';cb.checked=v;cb.onchange=function(){o[k]=cb.checked};lb.style.margin='0';w.append(cb,lb);p.append(w);return}
@@ -57,7 +57,7 @@ function node(p,o,k,path,op){var v=o[k];
  if(/(^|\.)music(\.|$)/.test(path)){var ar=el('div','row'),af=el('input','hide');af.type='file';af.accept='audio/*';var ab=el('button','','Upload music');ab.onclick=function(){af.click()};
   af.onchange=async function(){if(!af.files[0])return;say('Uploading music…');try{var fd=new FormData();fd.append('file',af.files[0]);fd.append('upload_preset',cfg.preset);var j=await(await fetch('https://api.cloudinary.com/v1_1/'+cfg.cloud+'/video/upload',{method:'POST',body:fd})).json();if(!j.secure_url)throw 0;o[k]=j.secure_url;inp.value=j.secure_url;say('Music uploaded. Tap Save changes.')}catch(e){say('Music upload failed. Check the file and the Cloudinary preset.')}};ar.append(ab,af);w.append(ar)}
  if(IMG.test(path)){var r=el('div','row');pv=new Image();pv.className='pv';pv.src=v;var f=el('input','hide');f.type='file';f.accept='image/*';var u=el('button','','Upload photo');u.onclick=function(){f.click()};
-  f.onchange=async function(){if(!f.files[0])return;say('Uploading…');var n=await upl(f.files[0]);if(n){o[k]=n;inp.value=n;pv.src=n;say('Photo uploaded. Tap Save changes.')}};r.append(pv,u,f);w.append(r)}}
+  f.onchange=async function(){if(!f.files[0])return;say('Uploading…');var n=await upl(f.files[0]);if(n){if(path==='site.favicon')n=n.replace('f_auto,q_auto:best,w_1800','f_png,w_256,h_256,c_fit');o[k]=n;inp.value=n;pv.src=n;say('Photo uploaded. Tap Save changes.')}};r.append(pv,u,f);w.append(r)}}
 $('save').onclick=async function(){say('Saving…');var r=await fetch('/api/content',{method:'PUT',body:JSON.stringify(C)});say(r.ok?'Saved. Your site is updated.':r.status===401?'Session ended. Refresh and log in again.':'Save failed. Try again.');if(r.ok)draw()};
 load();
 </script></body></html>

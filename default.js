@@ -221,7 +221,7 @@ export default {
     }
    ],
    "terms": "Images will be ready on or before 2 weeks after the event.\nFull delivery of all prints is made no later than 8 weeks after the event.\nDestination events (outside Abia State): logistics and accommodation for the team are provided by the client.\nA 50% deposit of the total contract sum is required for booking. Commitment fees are not refundable.\nThe remaining 50% is paid in full before the event date.\nFull payment is also accepted as the first payment.\nRescheduling, cancellation, refund, copyright and image-use terms are in the full agreement.",
-   "addons": "Acrylic frame, 12 by 15 | ₦25,000\nAcrylic frame, 16 by 24 | ₦40,000\nAcrylic frame, 20 by 24 | ₦50,000\nAcrylic frame, 24 by 36 | ₦75,000\nBridal shower | ₦100,000\nIntroduction | ₦200,000\nDrone | ₦100,000\nExtra photobook | ₦200,000"
+   "addons": "Frames and enlargements | /frames\nBridal shower | ₦100,000\nIntroduction | ₦200,000\nDrone | ₦100,000\nExtra photobook | ₦200,000"
   },
   {
    "category": "portrait",
@@ -536,5 +536,99 @@ export default {
    }
   ],
   "closing": "Book your session."
+ },
+ "seo": {
+  "home": {
+   "title": "Jomboking Pictures | Wedding & Family Photographer in Aba",
+   "description": "Wedding, portrait, family and maternity photography in Aba, Abia State. Bespoke family portraits, Classic Men sessions and event coverage. Book on WhatsApp."
+  },
+  "gallery": {
+   "title": "Photo Gallery | Jomboking Pictures",
+   "description": "Browse wedding, portrait, family and maternity photos by Jomboking Pictures, a photography studio in Aba, Abia State."
+  },
+  "pricing": {
+   "title": "Photography Packages & Pricing | Jomboking Pictures",
+   "description": "See wedding, portrait, family and maternity photography packages and prices from Jomboking Pictures in Aba. Book directly on WhatsApp."
+  },
+  "about": {
+   "title": "About | Jomboking Pictures",
+   "description": "Meet Jomboking Pictures, a photography studio in Aba, Abia State, and see how a session goes from first message to final gallery."
+  },
+  "contact": {
+   "title": "Contact & Booking | Jomboking Pictures",
+   "description": "Book a wedding, portrait, family or maternity session with Jomboking Pictures in Aba. Message us on WhatsApp or send an enquiry."
+  },
+  "terms": {
+   "title": "Terms & Agreement | Jomboking Pictures",
+   "description": "Booking, rescheduling, cancellation, refund and copyright terms for Jomboking Pictures wedding and event photography."
+  },
+  "family": {
+   "title": "The Art of Family | Bespoke Portraits | Jomboking Pictures",
+   "description": "A bespoke family portrait collection by Jomboking Pictures in Aba, Abia State. Intimate, Signature and Heirloom collections. Now receiving bookings."
+  },
+  "men": {
+   "title": "Classic Men Portraits | Jomboking Pictures",
+   "description": "Classic Men: studio portraits for men by Jomboking Pictures in Aba, Abia State. See rates and book a session on WhatsApp."
+  },
+  "business": {
+   "type": "Photographer",
+   "locality": "Aba",
+   "region": "Abia State",
+   "country": "NG"
+  },
+  "frames": {
+   "title": "Frame & Enlargement Rates | Jomboking Pictures",
+   "description": "Portrait frame and enlargement rates from Jomboking Pictures in Aba, Abia State, from 16x20 to 36x72. Order on WhatsApp."
+  }
+ },
+ "frames": {
+  "label": "Capture · Preserve · Legacy",
+  "title": "Portrait Frame & Enlargement Rates",
+  "intro": "Turn your favourite portraits into frames and enlargements for your home. Choose a size, then message us to order.",
+  "photos": [],
+  "rows": [
+   {
+    "size": "16” × 20”",
+    "price": "₦50,000"
+   },
+   {
+    "size": "20” × 24”",
+    "price": "₦60,000"
+   },
+   {
+    "size": "24” × 30”",
+    "price": "₦80,000"
+   },
+   {
+    "size": "24” × 36”",
+    "price": "₦100,000"
+   },
+   {
+    "size": "30” × 40”",
+    "price": "₦140,000"
+   },
+   {
+    "size": "30” × 50”",
+    "price": "₦190,000"
+   },
+   {
+    "size": "40” × 60”",
+    "price": "₦240,000"
+   },
+   {
+    "size": "36” × 72”",
+    "price": "₦350,000"
+   }
+  ],
+  "note": "All prices are in Nigerian Naira (₦).",
+  "closing": "More than photographs... a legacy in frames."
+ },
+ "newsletter": {
+  "on": true,
+  "heading": "Our newsletter",
+  "text": "News, offers and new work, now and then.",
+  "button": "Subscribe",
+  "consent": "By subscribing you agree to receive our emails. You can ask us to unsubscribe at any time.",
+  "success": "Thank you for subscribing."
  }
 };

@@ -25,11 +25,17 @@ async function load(){var r=await fetch('/api/check');if(!r.ok)return;cfg=await(
  $('login').classList.add('hide');$('ed').classList.remove('hide');$('bar').classList.remove('hide');draw()}
 $('go').onclick=async function(){var r=await fetch('/api/login',{method:'POST',body:JSON.stringify({password:$('pw').value})});if(r.ok)load();else $('msg').textContent='Wrong password. Try again.'};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
-var cur=0,sub=0,NAMES=['Site','Photos','Pricing','About','Reviews','Terms','Family','Classic Men'],KNOWN='site hero show categories moments photos services about testimonials agreement campaign family classic'.split(' ');
+var cur=0,sub=0,NAMES=['Site','Photos','Pricing','About','Reviews','Terms','Family','Classic Men','Frames','Subscribers','SEO'],KNOWN='frames newsletter seo site hero show categories moments photos services about testimonials agreement campaign family classic'.split(' ');
 function nm(id){var c=C.categories.filter(function(x){return x.id===id})[0];return c?c.name:''}
 function subs(n){if(n==='Photos'){var l=['Categories','Photo band'].concat(C.categories.map(function(c){return c.name}));if(C.photos.some(function(p){return!nm(p.cat)}))l.push('Unsorted');return l}
  if(n==='Pricing')return C.services.map(function(s,i){return nm(s.category)||'Service '+(i+1)});return[]}
 function row(names,at,fn,cls){var r=el('div','tr '+cls);names.forEach(function(t,i){var b=el('button',i===at?'on':'',t);b.onclick=function(){fn(i);draw();window.scrollTo(0,0)};r.append(b)});return r}
+async function subsUI(s){var box=el('div');s.append(box);var r=await fetch('/api/subscribers'),L=r.ok?await r.json():[];
+ function d2(){box.innerHTML='';box.append(el('p','',L.length+' subscriber'+(L.length===1?'':'s')));
+  var b1=el('button','pri','Download CSV');b1.onclick=function(){var t='email,date\n'+L.map(function(x){return x.email+','+x.at}).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv'}));a.download='subscribers.csv';a.click()};
+  var b2=el('button','','Copy all emails');b2.style.marginLeft='10px';b2.onclick=function(){navigator.clipboard.writeText(L.map(function(x){return x.email}).join(', ')).then(function(){say('Copied.')})};box.append(b1,b2);
+  L.forEach(function(x,i){var c=el('div','card');c.append(el('div','',x.email),el('small','',String(x.at).slice(0,10)));var d=el('button','del','Delete');d.onclick=async function(){if(!confirm('Delete '+x.email+'?'))return;await fetch('/api/subscribers?email='+encodeURIComponent(x.email),{method:'DELETE'});L.splice(i,1);d2()};c.append(d);box.append(c)})}
+ d2()}
 function draw(){var ed=$('ed'),hd=el('div','tabs'),n=NAMES[cur],sl=subs(n),pn=el('div');if(sub>=sl.length)sub=0;ed.innerHTML='';
  hd.append(row(NAMES,cur,function(i){cur=i;sub=0},''));if(sl.length)hd.append(row(sl,sub,function(i){sub=i},'s'));ed.append(hd,pn);
  if(n==='Pricing'||n==='Terms'){var rb=el('button','','Reset this section to the latest defaults');rb.onclick=async function(){if(!confirm('This replaces this section with the latest defaults, then you tap Save. Continue?'))return;var df=await(await fetch('/api/defaults')).json();C[n==='Pricing'?'services':'agreement']=df[n==='Pricing'?'services':'agreement'];draw()};pn.append(rb)}
@@ -41,13 +47,16 @@ function draw(){var ed=$('ed'),hd=el('div','tabs'),n=NAMES[cur],sl=subs(n),pn=el
  else if(n==='About')node(sec('About'),C,'about','about');
  else if(n==='Terms')node(sec('Terms page'),C,'agreement','agreement');
  else if(n==='Family'){node(sec('Campaign: top bar and Home banner'),C,'campaign','campaign');node(sec('The Art of Family page'),C,'family','family')}
+ else if(n==='Frames')node(sec('Frames and enlargements page'),C,'frames','frames');
+ else if(n==='Subscribers'){node(sec('Newsletter form text'),C,'newsletter','newsletter');subsUI(sec('Subscribers'))}
+ else if(n==='SEO'){node(sec('Search engine titles and descriptions'),C,'seo','seo');pn.append(el('p','','Keep titles under about 55 characters and descriptions under about 155. Google may still choose its own wording.'))}
  else if(n==='Classic Men'){node(sec('Classic Men page'),C,'classic','classic');pn.append(el('p','','Classic Men photos come from Photos > Classic Men.'))}
  else node(sec('Reviews'),C,'testimonials','testimonials')}
 function node(p,o,k,path,op){var v=o[k];
  if(Array.isArray(v)){var box=el('div');p.append(box);var re=function(){box.innerHTML='';v.forEach(function(_,i){if(op&&op.flt&&!op.flt(v[i]))return;var c=el('div','card');box.append(c);node(c,v,i,path+'.'+i);
    var d=el('button','del','Remove');d.onclick=function(){v.splice(i,1);re()};c.append(d)});
    var a=el('button','','Add another');a.onclick=function(){var nb=blank(v.length?v[0]:path==='photos'?{title:'',cat:'',url:'',home:false}:'');if(op&&op.fx)op.fx(nb);v.push(nb);re()};box.append(a);
-   if(path==='photos'||path==='family.photos'||path==='family.posters'){var m=el('button','pri','Add many photos'),mf=el('input','hide');mf.type='file';mf.accept='image/*';mf.multiple=true;m.style.marginLeft='10px';m.onclick=function(){mf.click()};
+   if(path==='photos'||path==='family.photos'||path==='family.posters'||path==='frames.photos'){var m=el('button','pri','Add many photos'),mf=el('input','hide');mf.type='file';mf.accept='image/*';mf.multiple=true;m.style.marginLeft='10px';m.onclick=function(){mf.click()};
     mf.onchange=async function(){for(var f of mf.files){say('Uploading '+f.name+'…');var u=await upl(f);if(u){var nb=path==='photos'?{title:'',cat:C.categories[0].id,url:u,home:false}:{url:u,caption:''};if(op&&op.fx)op.fx(nb);v.push(nb)}}re();say('Done. Set each photo category, then Save.')};box.append(m,mf)}};re();return}
  if(v&&typeof v==='object'){for(var x in v)if(x!=='id'&&HIDE.indexOf(path+'.'+x)<0)node(p,v,x,path+'.'+x);return}
  if(typeof v==='boolean'){var w=el('div','row'),cb=el('input'),lb=el('label','',hum(k));cb.type='checkbox';cb.style.width='auto';cb.checked=v;cb.onchange=function(){o[k]=cb.checked};lb.style.margin='0';w.append(cb,lb);p.append(w);return}

@@ -90,3 +90,7 @@ footer{background:#141414;color:var(--mut);padding:70px 0 30px;border-top:1px so
 .tapH{position:absolute;left:50%;margin-left:-1.3rem;top:38%;font-size:2.6rem;pointer-events:none;z-index:3;animation:tp 1.6s ease-in-out infinite;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}@keyframes tp{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-14px) scale(.9)}}
 
 .fq{padding:0}.fq img{display:block;width:100%;height:auto}.jb{text-align:center;margin-top:34px}
+
+.nl{margin-top:44px;padding-top:30px;border-top:1px solid var(--line);max-width:560px}.nl form{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 8px}.nl input[type=email]{flex:1 1 220px;padding:13px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:#1b1b1b;color:#fff;font:400 1rem var(--sans)}.nl .btn{padding:12px 24px}.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.nlm{color:var(--gold);min-height:1.2em}.nl small{color:var(--mut);font-size:.8rem}
+.one2{max-width:760px}.fr{display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}.fr .sz{font:500 1.35rem var(--sans)}.fr b{font:600 1.35rem var(--sans);color:var(--gold)}.btn.sm{padding:10px 20px;font-size:.9rem}
+.clo{font:italic 1.3rem var(--sans);color:var(--gold);margin-top:34px}
